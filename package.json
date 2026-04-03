@@ -1,0 +1,13 @@
+{
+  "name": "novo-sistema-base",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace web",
+    "build:web": "npm run build --workspace web",
+    "start:web": "npm run start --workspace web"
+  }
+}
+
