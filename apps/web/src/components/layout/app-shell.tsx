@@ -1,5 +1,6 @@
 import { Header } from '@/components/layout/header'
 import { Sidebar } from '@/components/layout/sidebar'
+import { brand } from '@/branding/default/brand'
 
 interface AppShellProps {
   title: string
@@ -16,8 +17,17 @@ export function AppShell({ title, subtitle, children }: AppShellProps) {
         <Header title={title} subtitle={subtitle} />
 
         <section className="app-content">{children}</section>
+
+        <footer className="app-footer">
+          <div>
+            <strong>{brand.name}</strong>
+            <p className="muted-text footer-text">{brand.footerText}</p>
+          </div>
+          <div>
+            <p className="muted-text footer-text">{brand.footerSecondaryText}</p>
+          </div>
+        </footer>
       </main>
     </div>
   )
 }
-

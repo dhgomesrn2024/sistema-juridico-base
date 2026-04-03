@@ -81,6 +81,7 @@ Ou seja:
 - `GUIA-VERCEL-LEIGO.md` → explica como o sistema vai para a internet
 - `GUIA-VPS-HOSTINGER-LEIGO.md` → explica como pensar a VPS da Hostinger no seu projeto
 - `PLANO-DE-IMPLANTACAO.md` → junta tudo em ordem prática para implantação cliente por cliente
+- `GUIA-BRANDING-LEIGO.md` → explica como trocar logo, cores, barra e rodapé por cliente
 
 ## Regra mais importante
 

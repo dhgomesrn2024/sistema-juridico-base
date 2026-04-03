@@ -1,3 +1,5 @@
+import { brand } from '@/branding/default/brand'
+
 interface HeaderProps {
   title: string
   subtitle: string
@@ -8,16 +10,19 @@ export function Header({ title, subtitle }: HeaderProps) {
     <header className="app-header">
       <div className="header-row">
         <div>
+          <div className="header-badge">{brand.headerBadge}</div>
           <h1 className="page-title">{title}</h1>
           <p className="page-subtitle">{subtitle}</p>
         </div>
 
-        <div className="search-card">
+        <div className="header-tools">
+          <div className="search-card">
           <span>🔎</span>
-          <input className="search-input" placeholder="Busca geral do sistema" />
+          <input className="search-input" placeholder={brand.searchPlaceholder} />
+          </div>
+          <div className="header-brand-chip">{brand.name}</div>
         </div>
       </div>
     </header>
   )
 }
-

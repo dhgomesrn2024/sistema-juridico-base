@@ -1,5 +1,7 @@
 'use client'
 
+import { brand } from '@/branding/default/brand'
+import { BrandLogo } from '@/components/branding/brand-logo'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
@@ -17,8 +19,11 @@ export function Sidebar() {
   return (
     <aside className="app-sidebar">
       <div className="brand-box">
-        <p className="brand-title">Sistema Jurídico Base</p>
-        <p className="brand-subtitle">Modelo profissional para replicar por advogado</p>
+        <BrandLogo />
+        <div className="sidebar-brand-copy">
+          <p className="sidebar-title">{brand.sidebarTitle}</p>
+          <p className="brand-subtitle">{brand.sidebarSubtitle}</p>
+        </div>
       </div>
 
       <nav className="nav-list">
@@ -32,6 +37,12 @@ export function Sidebar() {
           )
         })}
       </nav>
+
+      <div className="sidebar-footer-box">
+        <p className="sidebar-footer-label">Suporte</p>
+        <p className="sidebar-footer-value">{brand.supportEmail}</p>
+        <p className="sidebar-footer-value">{brand.supportPhone}</p>
+      </div>
     </aside>
   )
 }
