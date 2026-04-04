@@ -19,7 +19,7 @@ export function Sidebar() {
   return (
     <aside className="app-sidebar">
       <div className="brand-box">
-        <BrandLogo />
+        <BrandLogo showText={false} />
         <div className="sidebar-brand-copy">
           <p className="sidebar-title">{brand.sidebarTitle}</p>
           <p className="brand-subtitle">{brand.sidebarSubtitle}</p>

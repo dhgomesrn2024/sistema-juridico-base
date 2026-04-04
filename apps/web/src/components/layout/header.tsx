@@ -17,10 +17,10 @@ export function Header({ title, subtitle }: HeaderProps) {
 
         <div className="header-tools">
           <div className="search-card">
-          <span>🔎</span>
-          <input className="search-input" placeholder={brand.searchPlaceholder} />
+            <span>🔎</span>
+            <input className="search-input" placeholder={brand.searchPlaceholder} />
           </div>
-          <div className="header-brand-chip">{brand.name}</div>
+          <div className="header-brand-chip">{brand.shortName}</div>
         </div>
       </div>
     </header>

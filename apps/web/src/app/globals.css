@@ -136,14 +136,16 @@ button, input, select, textarea {
 
 .sidebar-title {
   margin: 0 0 6px;
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
+  line-height: 1.25;
 }
 
 .brand-subtitle,
 .muted-text,
 .page-subtitle {
   color: var(--muted);
+  line-height: 1.5;
 }
 
 .page-header {
@@ -238,6 +240,7 @@ button, input, select, textarea {
   background: var(--card);
   padding: 10px 14px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .search-card {
@@ -295,6 +298,12 @@ button, input, select, textarea {
 .footer-text {
   margin: 8px 0 0;
   max-width: 520px;
+  overflow-wrap: anywhere;
+}
+
+.footer-signature-block {
+  text-align: right;
+  min-width: 180px;
 }
 
 .placeholder-list {
@@ -490,6 +499,11 @@ button, input, select, textarea {
   .app-footer {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .footer-signature-block {
+    min-width: 0;
+    text-align: left;
   }
 
   .form-grid {

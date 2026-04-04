@@ -23,7 +23,7 @@ export function AppShell({ title, subtitle, children }: AppShellProps) {
             <strong>{brand.name}</strong>
             <p className="muted-text footer-text">{brand.footerText}</p>
           </div>
-          <div>
+          <div className="footer-signature-block">
             <p className="muted-text footer-text">{brand.footerSecondaryText}</p>
           </div>
         </footer>

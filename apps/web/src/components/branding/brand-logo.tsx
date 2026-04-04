@@ -13,7 +13,7 @@ export function BrandLogo({ size = 'md', showText = true }: BrandLogoProps) {
 
   const boxSize = size === 'sm' ? 44 : 58
   const textTitle = brand.name
-  const textSubtitle = brand.productName
+  const textSubtitle = brand.productName !== brand.name ? brand.productName : ''
 
   return (
     <div className="brand-identity">
@@ -35,10 +35,9 @@ export function BrandLogo({ size = 'md', showText = true }: BrandLogoProps) {
       {showText ? (
         <div>
           <p className="brand-title">{textTitle}</p>
-          <p className="brand-subtitle">{textSubtitle}</p>
+          {textSubtitle ? <p className="brand-subtitle">{textSubtitle}</p> : null}
         </div>
       ) : null}
     </div>
   )
 }
-
