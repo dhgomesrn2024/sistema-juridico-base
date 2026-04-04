@@ -1,4 +1,5 @@
 import { brand } from '@/branding/default/brand'
+import { ThemeToggle } from '@/components/theme/theme-toggle'
 
 interface HeaderProps {
   title: string
@@ -16,6 +17,7 @@ export function Header({ title, subtitle }: HeaderProps) {
         </div>
 
         <div className="header-tools">
+          <ThemeToggle />
           <div className="search-card">
             <span>🔎</span>
             <input className="search-input" placeholder={brand.searchPlaceholder} />

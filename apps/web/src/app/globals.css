@@ -35,6 +35,11 @@ body {
   letter-spacing: -0.02em;
 }
 
+html[data-theme='dark'] body {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--dark-background) 92%, black 8%) 0%, var(--dark-background) 100%);
+  color: var(--dark-foreground);
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -62,6 +67,11 @@ button, input, select, textarea {
   flex-direction: column;
 }
 
+html[data-theme='dark'] .app-sidebar {
+  background: var(--dark-sidebar-bg);
+  border-right-color: var(--dark-border);
+}
+
 .app-main {
   margin-left: var(--sidebar-width);
   min-height: 100vh;
@@ -78,6 +88,11 @@ button, input, select, textarea {
   backdrop-filter: blur(10px);
 }
 
+html[data-theme='dark'] .app-header {
+  border-bottom-color: var(--dark-border);
+  background: var(--dark-header-bg);
+}
+
 .app-content {
   padding: 28px;
 }
@@ -91,6 +106,19 @@ button, input, select, textarea {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+}
+
+html[data-theme='dark'] .brand-box,
+html[data-theme='dark'] .surface-card,
+html[data-theme='dark'] .metric-card,
+html[data-theme='dark'] .page-card,
+html[data-theme='dark'] .search-card,
+html[data-theme='dark'] .panel-card,
+html[data-theme='dark'] .sidebar-footer-box,
+html[data-theme='dark'] .placeholder-item,
+html[data-theme='dark'] .upload-box {
+  background: var(--dark-card);
+  border-color: var(--dark-border);
 }
 
 .brand-box {
@@ -110,6 +138,11 @@ button, input, select, textarea {
   border: 1px solid var(--border);
   padding: 6px;
   box-shadow: var(--shadow);
+}
+
+html[data-theme='dark'] .brand-logo-image {
+  background: color-mix(in oklab, var(--dark-card) 85%, white 15%);
+  border-color: var(--dark-border);
 }
 
 .brand-logo-fallback {
@@ -148,6 +181,28 @@ button, input, select, textarea {
   line-height: 1.5;
 }
 
+html[data-theme='dark'] .brand-subtitle,
+html[data-theme='dark'] .muted-text,
+html[data-theme='dark'] .page-subtitle,
+html[data-theme='dark'] .metric-label,
+html[data-theme='dark'] .nav-link,
+html[data-theme='dark'] .sidebar-footer-value,
+html[data-theme='dark'] .search-input,
+html[data-theme='dark'] .data-table th,
+html[data-theme='dark'] .data-table td {
+  color: var(--dark-muted);
+}
+
+html[data-theme='dark'] .page-title,
+html[data-theme='dark'] .brand-title,
+html[data-theme='dark'] .sidebar-title,
+html[data-theme='dark'] strong,
+html[data-theme='dark'] h1,
+html[data-theme='dark'] h2,
+html[data-theme='dark'] h3 {
+  color: var(--dark-foreground);
+}
+
 .page-header {
   display: flex;
   align-items: flex-end;
@@ -182,10 +237,25 @@ button, input, select, textarea {
   box-shadow: var(--shadow);
 }
 
+html[data-theme='dark'] .primary-button,
+html[data-theme='dark'] .nav-link.active {
+  background: var(--dark-primary);
+  color: var(--dark-primary-foreground);
+}
+
 .secondary-button {
   background: var(--card);
   color: var(--foreground);
   border: 1px solid var(--border);
+}
+
+html[data-theme='dark'] .secondary-button,
+html[data-theme='dark'] .header-brand-chip,
+html[data-theme='dark'] .text-input,
+html[data-theme='dark'] .text-area {
+  background: var(--dark-card);
+  color: var(--dark-foreground);
+  border-color: var(--dark-border);
 }
 
 .nav-list {
@@ -243,6 +313,11 @@ button, input, select, textarea {
   white-space: nowrap;
 }
 
+html[data-theme='dark'] .header-badge {
+  background: color-mix(in oklab, var(--dark-primary) 18%, black 82%);
+  color: var(--dark-primary);
+}
+
 .search-card {
   display: flex;
   align-items: center;
@@ -285,6 +360,11 @@ button, input, select, textarea {
   padding: 24px;
 }
 
+html[data-theme='dark'] .app-footer {
+  background: var(--dark-footer-bg);
+  border-top-color: var(--dark-border);
+}
+
 .app-footer {
   display: flex;
   align-items: flex-start;
@@ -325,6 +405,10 @@ button, input, select, textarea {
   border-radius: 16px;
   border: 1px dashed var(--border);
   background: color-mix(in oklab, var(--background) 75%, white 25%);
+}
+
+html[data-theme='dark'] .upload-box {
+  background: color-mix(in oklab, var(--dark-card) 88%, black 12%);
 }
 
 .sidebar-footer-box {
@@ -468,6 +552,22 @@ button, input, select, textarea {
 .status-saida {
   background: rgba(177, 68, 68, 0.12);
   color: var(--danger);
+}
+
+.theme-toggle-button {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  border-radius: 999px;
+  padding: 10px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+html[data-theme='dark'] .theme-toggle-button {
+  background: var(--dark-card);
+  color: var(--dark-foreground);
+  border-color: var(--dark-border);
 }
 
 @media (max-width: 1100px) {
