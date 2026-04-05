@@ -1,9 +1,10 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { FinanceiroTable } from '@/modules/financeiro/components/financeiro-table'
 import { LancamentoFormPanel } from '@/modules/financeiro/components/lancamento-form-panel'
-import { mockLancamentos } from '@/modules/financeiro/data/mock-lancamentos'
+import { createLancamento } from '@/modules/financeiro/actions/financeiro-actions'
 import type { LancamentoFinanceiro, LancamentoFormValues, LancamentoTipo } from '@/modules/financeiro/types'
 
 function formatCurrency(value: number) {
@@ -13,8 +14,13 @@ function formatCurrency(value: number) {
   })
 }
 
-export function FinanceiroWorkspace() {
-  const [lancamentos, setLancamentos] = useState<LancamentoFinanceiro[]>(mockLancamentos)
+interface FinanceiroWorkspaceProps {
+  initialLancamentos: LancamentoFinanceiro[]
+}
+
+export function FinanceiroWorkspace({ initialLancamentos }: FinanceiroWorkspaceProps) {
+  const router = useRouter()
+  const [lancamentos, setLancamentos] = useState<LancamentoFinanceiro[]>(initialLancamentos)
   const [tipoFilter, setTipoFilter] = useState<'all' | LancamentoTipo>('all')
   const [panelOpen, setPanelOpen] = useState(false)
 
@@ -34,7 +40,7 @@ export function FinanceiroWorkspace() {
     .filter((lancamento) => lancamento.status === 'pendente')
     .reduce((sum, lancamento) => sum + lancamento.valor, 0)
 
-  const handleSave = (values: LancamentoFormValues) => {
+  const handleSave = async (values: LancamentoFormValues) => {
     setLancamentos((current) => [
       {
         id: `lancamento-${Date.now()}`,
@@ -49,8 +55,9 @@ export function FinanceiroWorkspace() {
       },
       ...current,
     ])
-
     setPanelOpen(false)
+    await createLancamento(values)
+    router.refresh()
   }
 
   return (

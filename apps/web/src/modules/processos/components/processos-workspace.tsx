@@ -1,9 +1,10 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { mockClientes } from '@/modules/clientes/data/mock-clientes'
+import { useRouter } from 'next/navigation'
 import type { Cliente } from '@/modules/clientes/types'
-import { emptyProcessoForm, mockProcessos } from '@/modules/processos/data/mock-processos'
+import { emptyProcessoForm } from '@/modules/processos/data/mock-processos'
+import { createProcesso, updateProcesso } from '@/modules/processos/actions/processos-actions'
 import { ProcessoFormPanel } from '@/modules/processos/components/processo-form-panel'
 import { ProcessosTable } from '@/modules/processos/components/processos-table'
 import type { Processo, ProcessoFormValues, ProcessoStatus } from '@/modules/processos/types'
@@ -18,9 +19,15 @@ function matchesSearch(processo: Processo, term: string) {
     .some((field) => field.toLowerCase().includes(normalized))
 }
 
-export function ProcessosWorkspace() {
-  const [clientes] = useState<Cliente[]>(mockClientes)
-  const [processos, setProcessos] = useState<Processo[]>(mockProcessos)
+interface ProcessosWorkspaceProps {
+  initialProcessos: Processo[]
+  initialClientes: Cliente[]
+}
+
+export function ProcessosWorkspace({ initialProcessos, initialClientes }: ProcessosWorkspaceProps) {
+  const router = useRouter()
+  const [clientes] = useState<Cliente[]>(initialClientes)
+  const [processos, setProcessos] = useState<Processo[]>(initialProcessos)
   const [searchTerm, setSearchTerm] = useState('')
   const [statusFilter, setStatusFilter] = useState<'all' | ProcessoStatus>('all')
   const [panelMode, setPanelMode] = useState<'create' | 'edit'>('create')
@@ -47,22 +54,19 @@ export function ProcessosWorkspace() {
     setPanelOpen(true)
   }
 
-  const handleSave = (values: ProcessoFormValues) => {
+  const handleSave = async (values: ProcessoFormValues) => {
     if (panelMode === 'edit' && selectedProcesso) {
-      setProcessos((current) => current.map((processo) => (processo.id === selectedProcesso.id ? { ...processo, ...values } : processo)))
+      setProcessos((current) => current.map((p) => (p.id === selectedProcesso.id ? { ...p, ...values } : p)))
       setPanelOpen(false)
+      await updateProcesso(selectedProcesso.id, values)
+      router.refresh()
       return
     }
 
-    setProcessos((current) => [
-      {
-        id: `processo-${Date.now()}`,
-        ...emptyProcessoForm,
-        ...values,
-      },
-      ...current,
-    ])
+    setProcessos((current) => [{ id: `processo-${Date.now()}`, ...emptyProcessoForm, ...values }, ...current])
     setPanelOpen(false)
+    await createProcesso(values)
+    router.refresh()
   }
 
   return (

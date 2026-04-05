@@ -1,9 +1,11 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { ClienteFormPanel } from '@/modules/clientes/components/cliente-form-panel'
 import { ClientesTable } from '@/modules/clientes/components/clientes-table'
-import { emptyClienteForm, mockClientes } from '@/modules/clientes/data/mock-clientes'
+import { emptyClienteForm } from '@/modules/clientes/data/mock-clientes'
+import { createCliente, updateCliente } from '@/modules/clientes/actions/clientes-actions'
 import type { Cliente, ClienteFormValues } from '@/modules/clientes/types'
 
 function matchesSearch(cliente: Cliente, term: string) {
@@ -16,8 +18,13 @@ function matchesSearch(cliente: Cliente, term: string) {
     .some((field) => field.toLowerCase().includes(normalized))
 }
 
-export function ClientesWorkspace() {
-  const [clientes, setClientes] = useState<Cliente[]>(mockClientes)
+interface ClientesWorkspaceProps {
+  initialClientes: Cliente[]
+}
+
+export function ClientesWorkspace({ initialClientes }: ClientesWorkspaceProps) {
+  const router = useRouter()
+  const [clientes, setClientes] = useState<Cliente[]>(initialClientes)
   const [searchTerm, setSearchTerm] = useState('')
   const [panelMode, setPanelMode] = useState<'create' | 'edit'>('create')
   const [panelOpen, setPanelOpen] = useState(false)
@@ -37,22 +44,20 @@ export function ClientesWorkspace() {
     setPanelOpen(true)
   }
 
-  const handleSave = (values: ClienteFormValues) => {
+  const handleSave = async (values: ClienteFormValues) => {
     if (panelMode === 'edit' && selectedCliente) {
-      setClientes((current) => current.map((cliente) => (cliente.id === selectedCliente.id ? { ...cliente, ...values } : cliente)))
+      setClientes((current) => current.map((c) => (c.id === selectedCliente.id ? { ...c, ...values } : c)))
       setPanelOpen(false)
+      await updateCliente(selectedCliente.id, values)
+      router.refresh()
       return
     }
 
-    setClientes((current) => [
-      {
-        id: `cliente-${Date.now()}`,
-        ...emptyClienteForm,
-        ...values,
-      },
-      ...current,
-    ])
+    const tempId = `cliente-${Date.now()}`
+    setClientes((current) => [{ id: tempId, ...emptyClienteForm, ...values }, ...current])
     setPanelOpen(false)
+    await createCliente(values)
+    router.refresh()
   }
 
   return (
