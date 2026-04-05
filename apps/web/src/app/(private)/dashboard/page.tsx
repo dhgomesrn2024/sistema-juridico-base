@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic'
+
 import { AppShell } from '@/components/layout/app-shell'
 import { RecentActivity } from '@/modules/dashboard/components/recent-activity'
 import { MetricCard } from '@/modules/dashboard/components/metric-card'

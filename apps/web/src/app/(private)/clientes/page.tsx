@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic'
+
 import { AppShell } from '@/components/layout/app-shell'
 import { ClientesWorkspace } from '@/modules/clientes/components/clientes-workspace'
 import { getClientes } from '@/modules/clientes/data/get-clientes'

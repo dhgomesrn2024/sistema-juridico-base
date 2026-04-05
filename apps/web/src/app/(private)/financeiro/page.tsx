@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic'
+
 import { AppShell } from '@/components/layout/app-shell'
 import { FinanceiroWorkspace } from '@/modules/financeiro/components/financeiro-workspace'
 import { getLancamentos } from '@/modules/financeiro/data/get-lancamentos'

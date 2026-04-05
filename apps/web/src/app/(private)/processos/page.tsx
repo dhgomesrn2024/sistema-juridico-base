@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic'
+
 import { AppShell } from '@/components/layout/app-shell'
 import { ProcessosWorkspace } from '@/modules/processos/components/processos-workspace'
 import { getProcessos } from '@/modules/processos/data/get-processos'
